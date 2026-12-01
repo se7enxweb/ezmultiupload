@@ -1,1 +1,14 @@
+ezmultiupload
+=============
 
+Multi-file upload for the administration interface.
+
+Admin4 styling
+--------------
+
+The admin4 upload template draws its controls with `a4-btn`; the main actions
+(upload, cancel all) carry a Bootstrap Icons glyph (`a4-icon a4-bi-<name>`).
+`expmultiupload.js` and `expmultiupload.css` live in `design/standard`, shared
+with the classic designs: the script switches the primary button between its
+enabled and disabled look for both class sets. The stylesheet takes its colours
+from the admin4 role tokens, written as `var(--a4-<role>, <light value>)`.

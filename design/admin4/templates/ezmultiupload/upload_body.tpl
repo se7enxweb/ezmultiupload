@@ -2,8 +2,8 @@
    move and remove confirmations): a context block with its title in the box header, the content in the box, and
    the buttons in the control bar under it, the main action first. Two blocks: "Upload files" (target location,
    files, queue) and "Uploaded" (what was made, with Move, Add location and Remove).
-   Controls are the shared ones: input.button and input.defaultbutton in the control bars (drawn like .a4-btn by
-   admin4.css), the edit form's field markup (.a4-content-attr with .a4-content-attr-label) for title and
+   Controls are the shared ones: button.a4-btn (the main action .a4-btn-primary with the upload icon, the location
+   buttons .a4-btn-small), the edit form's field markup (.a4-content-attr with .a4-content-attr-label) for title and
    alternative text, .a4-check, .a4-radios, .a4-card, .a4-table, .a4-badge, .a4-meter, .a4-notice, .a4-empty.
    The rows are drawn by expmultiupload.js from the configuration in #exp-mu-config (JSON from the view, escaped
    for HTML: expMultiuploadService::json()). Only the drop zone has CSS of its own (expmultiupload.css,
@@ -43,8 +43,8 @@
             {include uri='design:ezmultiupload/quick_locations.tpl' parent_node=$parent_node}
         </div>
         <div class="a4-card-foot">
-            <button type="button" class="button" id="exp-mu-change-location">{'Change location...'|i18n( 'extension/ezmultiupload' )}</button>
-            <button type="button" class="button" id="exp-mu-last-location" hidden></button>
+            <button type="button" class="a4-btn a4-btn-small" id="exp-mu-change-location">{'Change location...'|i18n( 'extension/ezmultiupload' )}</button>
+            <button type="button" class="a4-btn a4-btn-small" id="exp-mu-last-location" hidden></button>
         </div>
     </section>
 
@@ -56,8 +56,8 @@
             <div class="exp-mu-drop" id="exp-mu-drop" role="group" aria-labelledby="exp-mu-add-title" aria-describedby="exp-mu-drop-hint exp-mu-limits">
                 <p id="exp-mu-drop-hint">{'Drop files or folders here, or paste images.'|i18n( 'extension/ezmultiupload' )}</p>
                 <p>
-                    <button type="button" class="button" id="exp-mu-pick-files">{'Choose files...'|i18n( 'extension/ezmultiupload' )}</button>
-                    <button type="button" class="button" id="exp-mu-pick-folder" hidden>{'Choose a folder...'|i18n( 'extension/ezmultiupload' )}</button>
+                    <button type="button" class="a4-btn" id="exp-mu-pick-files">{'Choose files...'|i18n( 'extension/ezmultiupload' )}</button>
+                    <button type="button" class="a4-btn" id="exp-mu-pick-folder" hidden>{'Choose a folder...'|i18n( 'extension/ezmultiupload' )}</button>
                 </p>
                 <input type="file" id="exp-mu-files" multiple hidden tabindex="-1" aria-hidden="true" />
                 <input type="file" id="exp-mu-folder" multiple hidden tabindex="-1" aria-hidden="true" />
@@ -117,10 +117,10 @@
 <div class="controlbar">
 {* DESIGN: Control bar START *}<div class="box-bc"><div class="box-ml">
 <div class="block">
-    <input type="button" class="button-disabled" id="exp-mu-start" data-exp-mu-primary="1" value="{'Upload all'|i18n( 'extension/ezmultiupload' )}" disabled="disabled" />
-    <input type="button" class="button" id="exp-mu-cancel-all" value="{'Cancel all'|i18n( 'extension/ezmultiupload' )}" disabled="disabled" />
-    <input type="button" class="button" id="exp-mu-retry-all" value="{'Retry failed'|i18n( 'extension/ezmultiupload' )}" disabled="disabled" />
-    <input type="button" class="button" id="exp-mu-clear" value="{'Clear finished'|i18n( 'extension/ezmultiupload' )}" disabled="disabled" />
+    <button type="button" class="a4-btn a4-btn-primary" id="exp-mu-start" data-exp-mu-primary="1" disabled="disabled"><span class="a4-icon a4-bi-upload" aria-hidden="true"></span>{'Upload all'|i18n( 'extension/ezmultiupload' )}</button>
+    <button type="button" class="a4-btn" id="exp-mu-cancel-all" disabled="disabled"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel all'|i18n( 'extension/ezmultiupload' )}</button>
+    <button type="button" class="a4-btn" id="exp-mu-retry-all" disabled="disabled">{'Retry failed'|i18n( 'extension/ezmultiupload' )}</button>
+    <button type="button" class="a4-btn" id="exp-mu-clear" disabled="disabled">{'Clear finished'|i18n( 'extension/ezmultiupload' )}</button>
 </div>
 {* DESIGN: Control bar END *}</div></div>
 </div>
@@ -155,9 +155,9 @@
 <div class="controlbar">
 {* DESIGN: Control bar START *}<div class="box-bc"><div class="box-ml">
 <div class="block">
-    <input type="button" class="button" id="exp-mu-move" value="{'Move to...'|i18n( 'extension/ezmultiupload' )}" disabled="disabled" />
-    <input type="button" class="button" id="exp-mu-place" value="{'Add location...'|i18n( 'extension/ezmultiupload' )}" disabled="disabled" />
-    <input type="button" class="button" id="exp-mu-remove" value="{'Remove...'|i18n( 'extension/ezmultiupload' )}" disabled="disabled" />
+    <button type="button" class="a4-btn" id="exp-mu-move" disabled="disabled"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move to...'|i18n( 'extension/ezmultiupload' )}</button>
+    <button type="button" class="a4-btn" id="exp-mu-place" disabled="disabled"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add location...'|i18n( 'extension/ezmultiupload' )}</button>
+    <button type="button" class="a4-btn" id="exp-mu-remove" disabled="disabled"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove...'|i18n( 'extension/ezmultiupload' )}</button>
     <span class="a4-meta" id="exp-mu-selected" aria-live="polite"></span>
 </div>
 {* DESIGN: Control bar END *}</div></div>
