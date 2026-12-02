@@ -56,8 +56,8 @@
             <div class="exp-mu-drop" id="exp-mu-drop" role="group" aria-labelledby="exp-mu-add-title" aria-describedby="exp-mu-drop-hint exp-mu-limits">
                 <p id="exp-mu-drop-hint">{'Drop files or folders here, or paste images.'|i18n( 'extension/ezmultiupload' )}</p>
                 <p>
-                    <button type="button" class="a4-btn" id="exp-mu-pick-files">{'Choose files...'|i18n( 'extension/ezmultiupload' )}</button>
-                    <button type="button" class="a4-btn" id="exp-mu-pick-folder" hidden>{'Choose a folder...'|i18n( 'extension/ezmultiupload' )}</button>
+                    <button type="button" class="a4-btn" id="exp-mu-pick-files"><span class="a4-icon a4-bi-upload" aria-hidden="true"></span>{'Choose files...'|i18n( 'extension/ezmultiupload' )}</button>
+                    <button type="button" class="a4-btn" id="exp-mu-pick-folder" hidden><span class="a4-icon a4-bi-upload" aria-hidden="true"></span>{'Choose a folder...'|i18n( 'extension/ezmultiupload' )}</button>
                 </p>
                 <input type="file" id="exp-mu-files" multiple hidden tabindex="-1" aria-hidden="true" />
                 <input type="file" id="exp-mu-folder" multiple hidden tabindex="-1" aria-hidden="true" />
@@ -119,8 +119,8 @@
 <div class="block">
     <button type="button" class="a4-btn a4-btn-primary" id="exp-mu-start" data-exp-mu-primary="1" disabled="disabled"><span class="a4-icon a4-bi-upload" aria-hidden="true"></span>{'Upload all'|i18n( 'extension/ezmultiupload' )}</button>
     <button type="button" class="a4-btn" id="exp-mu-cancel-all" disabled="disabled"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel all'|i18n( 'extension/ezmultiupload' )}</button>
-    <button type="button" class="a4-btn" id="exp-mu-retry-all" disabled="disabled">{'Retry failed'|i18n( 'extension/ezmultiupload' )}</button>
-    <button type="button" class="a4-btn" id="exp-mu-clear" disabled="disabled">{'Clear finished'|i18n( 'extension/ezmultiupload' )}</button>
+    <button type="button" class="a4-btn" id="exp-mu-retry-all" disabled="disabled"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Retry failed'|i18n( 'extension/ezmultiupload' )}</button>
+    <button type="button" class="a4-btn" id="exp-mu-clear" disabled="disabled"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Clear finished'|i18n( 'extension/ezmultiupload' )}</button>
 </div>
 {* DESIGN: Control bar END *}</div></div>
 </div>
