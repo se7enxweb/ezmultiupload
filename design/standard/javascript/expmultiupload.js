@@ -59,9 +59,10 @@
             var tk = document.getElementById('ezxform_token_js');
             return tk ? (tk.getAttribute('title') || '') : '';
         }
-        /** enables or disables a control bar button; the main one swaps defaultbutton and button-disabled as the kernel's pages do */
+        /** enables or disables a control bar button; an .a4-btn button only toggles disabled, any other main one swaps defaultbutton and button-disabled as the kernel's pages do */
         function enable(button, on) {
             button.disabled = !on;
+            if (/(^|\s)a4-btn(\s|$)/.test(button.className)) { return; }
             if (button.getAttribute('data-exp-mu-primary')) { button.className = on ? 'defaultbutton' : 'button-disabled'; }
         }
         function status(text) {
@@ -1306,8 +1307,8 @@
             });
         });
 
-        // the page's controls are input type=button like the kernel's control bars; Enter presses them as it presses a
-        // <button> (Space already does)
+        // the classic designs' controls are input type=button like the kernel's control bars; Enter presses them as it
+        // presses a <button> (Space already does)
         root.addEventListener('keydown', function (e) {
             var b = e.target;
             if (e.key === 'Enter' && b && b.tagName === 'INPUT' && b.type === 'button' && !b.disabled) { e.preventDefault(); b.click(); }
