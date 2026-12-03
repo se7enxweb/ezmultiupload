@@ -15,6 +15,7 @@
         "se7enxweb/expui": "^1.0.0.1"
     },
     "extra": {
+        "exponential": { "status": "supported" },
         "exponential-extension-name": "ezmultiupload",
         "ezpublish-legacy-extension-name": "ezmultiupload"
     }

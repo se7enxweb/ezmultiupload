@@ -12,3 +12,5 @@ The admin4 upload template draws its controls with `a4-btn`; the main actions
 with the classic designs: the script switches the primary button between its
 enabled and disabled look for both class sets. The stylesheet takes its colours
 from the admin4 role tokens, written as `var(--a4-<role>, <light value>)`.
+
+**Official status:** Officially Supported for Exponential 6.
