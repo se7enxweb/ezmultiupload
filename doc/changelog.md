@@ -1,5 +1,10 @@
 # ezmultiupload changelog
 
+## 6.1.20 (2026-12-06)
+
+- Fixed: Multi-upload accepts .jpeg and .webp wherever it accepts .jpg. The gallery refused phone photos named
+  IMG_1234.jpeg with "This type of file is not taken in this location".
+
 ## 6.1.16 (2026-10-29)
 
 - Updated: One copyright notice, Exponential Foundation and 7x.
